@@ -1,0 +1,17 @@
+2026-12-12 Asia/Kolkata - redacted gcloud preflight summary
+active_cached_account_marker=present
+token_refresh=FAILED invalid_grant: Bad Request
+project_describe=FAILED; project_state_unknown
+billing_describe=FAILED; billing_eligibility_unknown
+compute_instances_list=PERMISSION_DENIED; inventory_unknown (not zero)
+compute_api_state=UNKNOWN
+quotas=UNKNOWN
+budgets=UNKNOWN
+current_spend_and_credits=UNKNOWN
+resources_created_or_modified=NONE
+phone_state_changed=NO
+service_account_key_created=NO
+selected_job=Phase19 ARM64 Debian rootfs augmentation with python3 and sqlite3, followed by new focused QEMU user-mode acceptance
+source_sha256=27eb7070f3e4e029b534be5b3bdf41eea2f97d1b720910da3d7c59b16f7af55b
+cost_ceiling=INR 5000 cumulative
+provisioning=BLOCKED_PENDING_INTERACTIVE_AUTH_AND_BILLING_QUOTA_RESOURCE_CHECKS
