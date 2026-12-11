@@ -1,0 +1,30 @@
+# AURA Trade — Indian Market Data Sources
+
+**Research checked:** 8 December 2026. Re-check current prices and terms before implementation.
+
+## Provider assessment
+
+| Provider | Coverage | Access/cost/limits | AURA fit and caveats |
+|---|---|---|---|
+| NSE Data & Analytics | Paid real-time L1/L2/L3/tick, 1/5-minute snapshots, 15-minute delayed snapshots, EOD/history, index, corporate and analytics | Direct feed requires specified delivery infrastructure or authorized vendor; order form/agreement; price depends on segment/channel/use. April 2026 domestic tariff lists Capital Market L1 mobile-vendor usage at ₹12.25 lakh fixed/year plus ₹875 per domestic end user/month, excluding tax. Vendor mobile is not standalone: it must accompany terminal or charting-app use. | Authoritative but probably unsuitable for a private prototype. Written rights are needed for display, storage, derived analytics, backtest and simulation. NSE data policy restricts use for virtual-trading/simulation without applicable permission. |
+| NSE authorized data vendors | Exchange feed delivery and support | Vendor-specific agreement, user/channel fees and usage terms | Preferred route to quote for production after confirming redistribution and simulation rights |
+| BSE Information Products / Self Data Feed | Equity, derivatives, index, corporate, delayed, EOD, historical and reference products | KYC, plan selection, agreement/payment; cost depends on product | Good BSE candidate; obtain exact written price, rate, retention and simulation rights |
+| Zerodha Kite Connect | Instruments, quotes/OHLC/LTP, WS live stream, 5-level depth in full mode, historical candles/OI, account/portfolio and orders | As checked 8 Dec 2026: Personal free but no live/history data. Connect ₹500/app/month with live WS and historical candles. Active Zerodha account and 2FA/TOTP required. Official limits: quote 1 req/s, history 3 req/s, order 10 req/s; WS up to 3,000 instruments/connection and 3 connections/API key. | Practical single-user prototype if terms fit. Not an exchange redistribution license. Confirm caching/backtest/simulation rights. Mobile/desktop docs require a remote backend for login handshake; never embed API secret in app. |
+| Other authorized brokers | Provider-specific quotes, candles, portfolio and orders | Verify official docs, plan, auth, rate limits and market-data terms | Add through same adapter only after legal/technical review |
+| Exchange website/search pages | Human-readable quotes, filings, notices and calendars | Not general API; website terms prohibit systematic collection/scraping | Link to source or use official downloadable feed/API under its terms; do not bypass access controls |
+| Public historical datasets | Selected official EOD files, academic/open datasets or user-supplied data | Coverage, adjustments, schema, licensing and survivorship quality vary | Use only where rights permit intended use; validate data and point-in-time universe |
+| News providers | Headlines, company news, exchange filings and announcements | Often licensed; API/RSS reuse and storage rights vary | Begin with official corporate disclosures and source links; license news API before use |
+
+Sources: [NSE live feeds](https://www.nseindia.com/static/market-data/real-time-data-subscription), [NSE history](https://betanseapi.nseindia.com/static/market-data/eod-historical-data-subscription), [NSE tariffs](https://www.nseindia.com/static/market-data/products-tariff), [NSE data policy](https://betanseapi.nseindia.com/static/market-data/nse-data-policy), [BSE Self Data Feed](https://marketdata.bseindia.com/), [BSE tariff](https://www.bseindia.com/downloads1/Information_Products_Pricing_Sheet.pdf), [Kite API pricing](https://support.zerodha.com/category/trading-and-markets/general-kite/kite-api/articles/what-are-the-charges-for-kite-apis), [Kite APIs](https://kite.trade/docs/connect/v3/), [Kite historical candles](https://kite.trade/docs/connect/v3/historical/), [Kite rate limits](https://kite.trade/docs/connect/v3/exceptions/).
+
+## Canonical AURA data contract
+
+Keep provider, exchange, symbol/token, event and receive times, interval, OHLCV/OI, licensed depth, delay class, currency, corporate-action adjustment, source reference and entitlement tag. Keep raw payload only if the agreement permits it. Use exchange+symbol as stable identity; derivatives tokens may recycle. Stale feeds are visibly marked. Never blend live, delayed and simulated series without labeling.
+
+Required coverage includes official instrument masters; candles/quotes; licensed market depth; delivery-volume definitions; corporate actions, earnings, exchange announcements, bulk/block deals and promoter/shareholding reports; index/sector histories; and licensed news. Do not infer delivery data from ordinary traded volume. Time Machine use needs a contract that explicitly permits history retention, replay, paper simulation and derived metrics. NSE policy makes this an explicit gate.
+
+For the requested first-release scope, track NSE and BSE cash equities and supported derivatives, provider-covered benchmarks (Nifty 50, Bank Nifty, Sensex), sector/index series, OHLCV history, licensed intraday quotes/depth, company news, results and earnings dates, exchange/company announcements, corporate actions, and permitted bulk/block and shareholding disclosures. The provider capability matrix must say which exchange/product/time range each field covers; a missing feed is shown as unavailable rather than inferred or scraped. Technical indicators can be computed locally from licensed, quality-checked candles.
+
+## Decision
+
+Use a replaceable provider abstraction. For personal research, compare user-authorized broker history terms with official BSE/NSE history products and permitted academic datasets. Do not use an exchange-site scraper as the source. For a public/multi-user product, obtain written quotes/rights for mobile display, derived analytics, storage, redistribution and simulation before committing to a provider.
