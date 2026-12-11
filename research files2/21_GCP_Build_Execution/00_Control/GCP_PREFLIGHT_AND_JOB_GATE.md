@@ -1,52 +1,36 @@
 # AURA GCP build preflight and job gate
 
-**Checked:** 2026-12-12 (Asia/Kolkata)
-**State:** blocked before provisioning; interactive gcloud reauthentication is required
+**Updated:** 2026-12-12 (Asia/Kolkata)
+**State:** authenticated; blocked before provisioning by project/IAM visibility and unverifiable spend
 **Cloud resources changed:** none
 **Phone state changed:** none
 
-## Authentication and project checks
+## Authentication and access result
 
-- The configured gcloud project selector is present locally. The project identifier is omitted from this report.
-- `gcloud auth list` returned an active cached-account marker, but Cloud API calls fail to refresh the cached credential: `invalid_grant: Bad Request`.
-- A Compute Engine inventory request also reported missing `compute.instances.list`. Its empty result is not evidence that the project has no resources.
-- Project lifecycle, billing link and eligibility, spend and credits, enabled APIs, quotas, budgets, and existing resource inventory remain **unknown**.
-- No VM, disk, bucket, API enablement, billing change, or service-account key was created. No credential was printed or copied.
-- A fresh interactive `gcloud auth login` is required before more cloud checks. A status check does not itself open a login prompt.
+- Interactive `gcloud auth login` completed successfully in the browser and the CLI exited successfully. The active account and configured project identifiers are intentionally omitted from this publication.
+- Authentication is now valid, but access to the selected project is insufficient for the required preflight. Read-only calls returned permission denied for project lifecycle/billing association, enabled API state, `compute.regions.get`, `compute.instances.list`, `compute.disks.list`, and `compute.addresses.list`. The empty/failed inventory results do **not** establish that the project has no resources.
+- `gcloud billing accounts list` exposed one open billing account, but permission to inspect budgets and the selected project's billing association is not established. Billing eligibility, current cumulative spend, remaining trial credit, budgets, quotas, and project resource inventory remain **unknown**.
+- No VM, disk, bucket, API enablement, billing change, service-account key, or other cloud resource was created. No cloud spend was incurred by this work. No credential or account identifier is included here.
+- The corrected raw preflight summary is `../logs/gcp-preflight-redacted.txt`; the sanitized machine-readable evidence is `../manifests/gcp-preflight-evidence.json`. Detailed local command logs remain in this folder's `logs/` and are excluded from GitHub.
 
-Raw diagnostics are retained locally in `logs/gcp-query-errors.txt` and `logs/gcp-auth-api-probe.txt`. They are not part of the public publication bundle.
+## Selected pending job and verified input
 
-## Selected pending job
+Derive an isolated Debian 13 ARM64 userspace from the already verified Phase 19 rootfs archive, add `python3` and the `sqlite3` CLI, then run a new, focused QEMU user-mode acceptance test covering ARM64 Python execution, Python/SQLite database roundtrip, sqlite3 CLI read/write, and package-state integrity.
 
-Create a separate derived Debian 13 ARM64 userspace from the verified Phase 19 rootfs archive, add the missing `python3` runtime and `sqlite3` CLI, then run a new, narrow QEMU user-mode acceptance test for ARM64 execution, Python/SQLite database roundtrip, sqlite3 CLI read/write, and package-state integrity.
+This does not repeat accepted Phase 15 initramfs tests, Phase 19 base rootfs/QEMU checks, or Phase 25 generic ARM64 PID 1 checks. It does not build an unrelated kernel and does not count as independent Linux boot progress.
 
-This does not repeat the accepted Phase 15 ARM64 initramfs suite, Phase 19 base rootfs/QEMU checks, or Phase 25 generic ARM64 PID 1 check. It does not build a kernel, rely on an unrelated device kernel, or count as independent Linux boot progress.
-
-### Source input
-
-- Archive: `research files/phase19-delivery/artifacts/debian13-arm64-configured.tar.xz`
+- Input: `research files/phase19-delivery/artifacts/debian13-arm64-configured.tar.xz`
 - Size: 44,479,548 bytes
 - SHA-256: `27eb7070f3e4e029b534be5b3bdf41eea2f97d1b720910da3d7c59b16f7af55b`
-- Existing Phase 19 build and acceptance scripts remain unchanged. The original archive and accepted artifacts must remain unchanged; the new output must be isolated.
-- Existing package inventory records `bash` and `libsqlite3-0` present, but `python3` and the `sqlite3` CLI absent.
+- Existing source archive and accepted artifacts must remain unchanged; all derived outputs must be isolated.
+- Existing package inventory records `bash` and `libsqlite3-0` present, with `python3` and the `sqlite3` CLI absent.
 
-## Cost ceiling and bounded plan
+## Spending gate
 
-The owner's maximum is **INR 5,000 cumulative**, including credits, storage, network, and taxes. Do not provision unless project billing eligibility and sufficient remaining headroom are verified.
+The owner's cumulative ceiling is **INR 5,000**, including credits, storage, network, and taxes. Do not provision while billing association, current spend/credits, existing resources, and adequate remaining headroom cannot be verified. A budget alert is not a hard spending cap.
 
-Planning envelope: one Mumbai `e2-standard-2` Spot VM, maximum runtime 1 hour, 20-GiB balanced boot disk with auto-delete, no GPU, no snapshots, and at most 1 GiB result egress. Using the official rates referenced below, estimate compute at USD 0.040212, disk at USD 0.002740, Spot IPv4 at USD 0.0025, and a conservative full 1-GiB Asia egress allowance at USD 0.12. Subtotal is about USD 0.16545; with an 18% GST assumption, about USD 0.19523. At a conservative planning conversion of INR 100/USD, this is about INR 19.53. Reserve INR 100 for this run.
+The earlier planning envelope (one Mumbai `e2-standard-2` Spot VM, one hour maximum, 20-GiB auto-delete balanced disk, up to 1 GiB egress, no GPU or snapshots) was only an estimate, not a hard cap. It is not approval to provision while the spending gate is unknown. If access is later fixed, recalculate against current official prices and verify all existing and residual billable resources before provisioning.
 
-This is an estimate, not a hard Google Cloud billing cap. Budget alerts alone do not enforce the ceiling. If billing state or cumulative project headroom cannot be established, stop before provisioning. If checks pass, configure VM maximum runtime with termination action `DELETE`, boot disk auto-delete, enforce the egress limit, and immediately delete/release all task resources after retrieval. Do not snapshot or retain a disk.
+## Next executable step
 
-Official references:
-
-- [Google Cloud Spot VM pricing](https://cloud.google.com/spot-vms/pricing)
-- [Google Cloud Persistent Disk pricing](https://cloud.google.com/compute/disks-image-pricing)
-- [Google Cloud external IPv4 pricing](https://cloud.google.com/vpc/network-pricing)
-- [Google Cloud network egress pricing](https://cloud.google.com/vpc/pricing)
-- [Limit a VM's runtime](https://cloud.google.com/compute/docs/instances/limit-vm-runtime)
-- [Google Cloud India VAT/GST guidance](https://docs.cloud.google.com/billing/docs/resources/vat-overview)
-
-## Exact next step
-
-Run `gcloud auth login` from an interactive Google Cloud SDK Shell and complete the browser account-selection flow. Do not send passwords or verification codes in chat. Then repeat read-only project, billing/spend/credits, budget, API, quota, and resource checks. Create no VM unless they verify the run remains under the INR 5,000 cumulative maximum.
+Have the Google Cloud project owner or administrator verify that the authenticated identity is the intended identity and grant the minimum read-only access needed to inspect project metadata, enabled services, regional Compute quotas, Compute instances/disks/addresses, project-to-billing association, billing budgets, and cost/credit data. Then rerun the read-only preflight. Provision nothing until those checks establish sufficient headroom under INR 5,000.

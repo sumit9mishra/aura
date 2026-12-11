@@ -1,20 +1,31 @@
 {
   "checked_date": "2026-12-12",
   "timezone": "Asia/Kolkata",
-  "configured_project_id_recorded": false,
-  "active_cached_account_marker": true,
-  "cloud_api_authentication": "blocked_invalid_grant",
-  "compute_instance_inventory": "unknown_permission_denied",
-  "billing_eligibility_and_current_spend": "unknown",
-  "credits_quotas_budgets_api_state_resources": "unknown",
+  "gcloud_interactive_authentication": "success",
+  "account_identifier_recorded": false,
+  "project_identifier_recorded": false,
+  "project_lifecycle_and_billing_association": "permission_denied",
+  "visible_open_billing_accounts": 1,
+  "billing_budget_access": "unknown_permission_denied",
+  "service_usage_permission": "missing_serviceusage.services.list",
+  "compute_permissions": [
+    "missing_compute.regions.get",
+    "missing_compute.instances.list",
+    "missing_compute.disks.list",
+    "missing_compute.addresses.list"
+  ],
+  "existing_resources": "unknown_permission_denied",
+  "current_cumulative_spend": "unknown",
+  "trial_credit_balance": "unknown",
   "selected_pending_job": "augment_verified_phase19_debian13_arm64_rootfs_with_python3_sqlite3_then_run_focused_qemu_user_mode_acceptance",
   "source_archive": "research files/phase19-delivery/artifacts/debian13-arm64-configured.tar.xz",
   "source_archive_bytes": 44479548,
   "source_archive_sha256": "27eb7070f3e4e029b534be5b3bdf41eea2f97d1b720910da3d7c59b16f7af55b",
   "gcp_resources_created_or_modified": false,
+  "gcp_spend_incurred_by_this_work": false,
   "phone_modified_by_gcp_task": false,
   "service_account_key_created": false,
   "cumulative_budget_ceiling_inr": 5000,
   "provisioning_allowed": false,
-  "blocking_action": "interactive_gcloud_auth_login_then_read_only_billing_quota_budget_api_resource_checks"
+  "blocking_action": "confirm_intended_identity_and_grant_minimum_read_only_project_compute_service_usage_billing_budget_and_cost_visibility_then_rerun_preflight"
 }

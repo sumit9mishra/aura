@@ -1,17 +1,24 @@
-2026-12-12 Asia/Kolkata - redacted gcloud preflight summary
-active_cached_account_marker=present
-token_refresh=FAILED invalid_grant: Bad Request
-project_describe=FAILED; project_state_unknown
-billing_describe=FAILED; billing_eligibility_unknown
-compute_instances_list=PERMISSION_DENIED; inventory_unknown (not zero)
-compute_api_state=UNKNOWN
-quotas=UNKNOWN
-budgets=UNKNOWN
-current_spend_and_credits=UNKNOWN
-resources_created_or_modified=NONE
-phone_state_changed=NO
-service_account_key_created=NO
-selected_job=Phase19 ARM64 Debian rootfs augmentation with python3 and sqlite3, followed by new focused QEMU user-mode acceptance
-source_sha256=27eb7070f3e4e029b534be5b3bdf41eea2f97d1b720910da3d7c59b16f7af55b
-cost_ceiling=INR 5000 cumulative
-provisioning=BLOCKED_PENDING_INTERACTIVE_AUTH_AND_BILLING_QUOTA_RESOURCE_CHECKS
+AURA GCP read-only post-authentication preflight
+Checked: 2026-12-12 03:56 IST (Asia/Kolkata)
+
+Authentication: SUCCESS. Interactive gcloud login completed and the CLI exited 0. Identity and project identifiers withheld.
+Project lifecycle: PERMISSION_DENIED
+Project billing association: PERMISSION_DENIED
+Billing account enumeration: one open account visible; identifier withheld
+Billing budgets: UNKNOWN / permission denied
+Enabled API state: PERMISSION_DENIED (missing serviceusage.services.list)
+Regional quota query: PERMISSION_DENIED (missing compute.regions.get)
+Instance inventory: PERMISSION_DENIED (missing compute.instances.list)
+Disk inventory: PERMISSION_DENIED (missing compute.disks.list)
+Address inventory: PERMISSION_DENIED (missing compute.addresses.list)
+Snapshot inventory: PERMISSION_DENIED
+Current cumulative spend: UNKNOWN
+Trial credit balance: UNKNOWN
+
+Resources created or modified: NONE
+Cloud spend incurred by this work: NONE
+Provisioning decision: BLOCKED; cannot verify billing, existing resources, or the INR 5,000 cumulative ceiling.
+
+Selected job remains isolated Debian 13 ARM64 rootfs augmentation (python3 + sqlite3 CLI) and focused QEMU user-mode acceptance. Verified source archive SHA-256: 27eb7070f3e4e029b534be5b3bdf41eea2f97d1b720910da3d7c59b16f7af55b.
+
+Interpretation: failed/empty inventories are not proof that no resources exist. Request intended identity/project confirmation and the minimum read-only project, Compute, Service Usage, billing, budget, and cost visibility; rerun preflight before any provisioning.
