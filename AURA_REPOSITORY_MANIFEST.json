@@ -1,0 +1,672 @@
+{
+  "base_commit": "30fd31585f614a21b9939dbbc9ff53c320a2e423",
+  "generated_utc": "2026-12-12T07:53:47+00:00",
+  "publication_scope": {
+    "curated_file_count": 100,
+    "curated_files": [
+      {
+        "bytes": 19,
+        "path": ".gitattributes",
+        "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+      },
+      {
+        "bytes": 6159,
+        "path": ".gitignore",
+        "sha256": "7399bbc8d39da464cf914b4cfccaf698e45b62558ef6b542d57afa3f900ee5f1"
+      },
+      {
+        "bytes": 44,
+        "path": "agents/__init__.py",
+        "sha256": "86a4a05f1fb38fc0397d1c0cf6ce0683899bf1bfb9460363b24c9479a08f3efd"
+      },
+      {
+        "bytes": 57,
+        "path": "agents/engineering_assistant/__init__.py",
+        "sha256": "190616a848fb83fd48b7df4934ddcd4125afea47f0785f5f10104e892989d144"
+      },
+      {
+        "bytes": 2553,
+        "path": "agents/engineering_assistant/adk_bridge.py",
+        "sha256": "b0df251a4d3b6896916bfc7beb11bfd00498f9ae144c8dcd1916990cffe727b4"
+      },
+      {
+        "bytes": 1071,
+        "path": "agents/engineering_assistant/cli.py",
+        "sha256": "4c6b40aec0026513cd0f324a5da3a0a27f1e5d8c0fd1db4789b40177637faa00"
+      },
+      {
+        "bytes": 4695,
+        "path": "agents/engineering_assistant/core.py",
+        "sha256": "da6ac15232c95ebfdca924c5b55fb19d5d31faa3d2a07b3818194ae3c3ca4352"
+      },
+      {
+        "bytes": 1451,
+        "path": "agents/engineering_assistant/README.md",
+        "sha256": "18b029fa530b15d79b9509c6c316408ab215db9ba99941fb55f19701ef83c46d"
+      },
+      {
+        "bytes": 99,
+        "path": "agents/engineering_assistant/requirements-adk.txt",
+        "sha256": "38690c1042977b213c89a2fd1c088a9f26f0e731ab3d31c982ecaf05821d2252"
+      },
+      {
+        "bytes": 2088,
+        "path": "agents/engineering_assistant/tests/test_core.py",
+        "sha256": "e4fff2e3748cc2f0ae7adb35bc3f7ac004b70af3b039d1f5e28124737b31b6d2"
+      },
+      {
+        "bytes": 1698,
+        "path": "AGENTS.md",
+        "sha256": "efa25d67ea8c01ec50a39349aec26f346ab58df4d16492cfc7099fbbf7e61921"
+      },
+      {
+        "bytes": 2294,
+        "path": "AURA_BUILD_INSTRUCTIONS.md",
+        "sha256": "9770ee78cd29d133f04168e1279dcbcebb48c241a687eacaed4f07d9a88b481d"
+      },
+      {
+        "bytes": 5577,
+        "path": "AURA_CURRENT_STATE.md",
+        "sha256": "e5f5c26a7655610cbd797c6509b873c40e337953ed3207714bdba9686aaf45cf"
+      },
+      {
+        "bytes": 1961,
+        "path": "AURA_DECISION_REGISTER.md",
+        "sha256": "db3fba1511fd76725931073c1716e1b201f15e86c20a4f59a92c46a89af075a7"
+      },
+      {
+        "bytes": 3656,
+        "path": "AURA_ENGINEERING_ROADMAP.md",
+        "sha256": "4a66936c6e187d7556d0b88b2cf10da9d48a94afe20e3fbe6d646c3989d1968d"
+      },
+      {
+        "bytes": 2371,
+        "path": "AURA_GCP_HANDOFF.md",
+        "sha256": "c2baed56839ddb0e9640fb517be4fbf8b196f8e6674ecd7bc264635d682b2ada"
+      },
+      {
+        "bytes": 3036,
+        "path": "AURA_PENDING_TASKS.md",
+        "sha256": "bfc12d00a70bb5d2acc985c9945f8dff3b4ef3e6094d79fdd67c19f9ed32aea3"
+      },
+      {
+        "bytes": 364,
+        "path": "cloud/agents/README.md",
+        "sha256": "f420da4af91906928cc30c42b24c99b8f3c058e37fda054f564be40a4a250f2e"
+      },
+      {
+        "bytes": 187,
+        "path": "cloud/bootstrap/cloudshell.sh",
+        "sha256": "d40643073a6a37205a483720475fe37880a5dd8bef88b6df2a6d8cd719d297b0"
+      },
+      {
+        "bytes": 1503,
+        "path": "cloud/bootstrap/install_deps.sh",
+        "sha256": "ad9bbd9abb287f48f57d4939091e19eafe7b22b7e7918c92f0478b279c99ff7f"
+      },
+      {
+        "bytes": 2088,
+        "path": "cloud/builds/run_candidate_acceptance.sh",
+        "sha256": "2414523af5e2771535381c48c751f397061ae293565e419f6d5b47b8d048cfb3"
+      },
+      {
+        "bytes": 959,
+        "path": "cloud/documentation/README.md",
+        "sha256": "25a1a7c73cf31486a44fc7ede635621df2a1d80ab379743b43735663272d2e1c"
+      },
+      {
+        "bytes": 533,
+        "path": "cloud/manifests/cloud-shell-toolchain.json",
+        "sha256": "ea03d9af490c48ff5f14efbf6b2131e29a1b653d7ffa81229f4b46630b8d8207"
+      },
+      {
+        "bytes": 624,
+        "path": "cloud/tests/check_dts.sh",
+        "sha256": "cc75657fdf4fef379f98ae61f5b2293ad106c130c10f6a9a20001b13a3ed07c3"
+      },
+      {
+        "bytes": 1864,
+        "path": "cloud/tests/test_write_summary.py",
+        "sha256": "56aa5164f68b8692e92b22bf0d5d3991d264b3e055f275cdad11efa5e8d3f84d"
+      },
+      {
+        "bytes": 1914,
+        "path": "cloud/tests/write_summary.py",
+        "sha256": "5a8cbceb2eae256d23df9aa70d1020a83bde020036bb153ab807a14bd869195a"
+      },
+      {
+        "bytes": 321,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/config/thermal.conf.cph2411-blocked",
+        "sha256": "bbc05582025ae767a2a1a999fb9afc0be166acb03f63633675df15e9227a0943"
+      },
+      {
+        "bytes": 258,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/config/thermal.conf.qemu-only",
+        "sha256": "7bcf72e305517e6995c2759a6b265cdecbf6f0ec2953565adaaf30d14cf5b317"
+      },
+      {
+        "bytes": 4000,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/README.md",
+        "sha256": "890b320de0895de18571dc8122787beb17573a8e1cbc843b5552d3139f0513b4"
+      },
+      {
+        "bytes": 3937,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/scripts/build_and_test.sh",
+        "sha256": "dd4c3858d3eb1e3d9ba8026da2b0b69dfe070a99d58744794ad3fccc7586d39a"
+      },
+      {
+        "bytes": 3698,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/scripts/build_qemu_initramfs.py",
+        "sha256": "6f6edba8c7285babc414ae80dcc1b88737fa56c474897acddd5f6b91c317f028"
+      },
+      {
+        "bytes": 657,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/scripts/cloudshell_acceptance.sh",
+        "sha256": "be61d59af21113fb40e4da62dd2adc0a69dc0de11aa4fe482e1b22f382ce5be1"
+      },
+      {
+        "bytes": 4263,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/scripts/fetch_debian_virt_kernel.sh",
+        "sha256": "a1ad96fcff690289e56fe7f0fd774a66e69d60ceca990fa5e9a42b3fa01b28a5"
+      },
+      {
+        "bytes": 4615,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/scripts/host_syntax_check.py",
+        "sha256": "bf2a3c4020e28d56cc90edec551cef5a23d39437e953fd7cb0c652f0e0612255"
+      },
+      {
+        "bytes": 463,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/scripts/install_build_dependencies.sh",
+        "sha256": "0f7051ba3f1acfdde252c41496abfc75808ae94d355f271216063511b577925f"
+      },
+      {
+        "bytes": 3154,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/scripts/qemu_system_pid1_acceptance.sh",
+        "sha256": "23e43d53b427540e3e57797592206e90831dde156d091695ed2ecf83cf0f8f9e"
+      },
+      {
+        "bytes": 3768,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/scripts/source_contract_audit.py",
+        "sha256": "574d6f732309f34cf181e9cb781ca5949bfab4511745427c3cc2152093ce7a7b"
+      },
+      {
+        "bytes": 1506,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/SHA256SUMS",
+        "sha256": "4a71dd938ab84ed9e610fbce36c68f6191fbffc209913bc88438571aa8e04b4f"
+      },
+      {
+        "bytes": 24447,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/src/aura_core.c",
+        "sha256": "492afbacf50b383495189741b233523739e5e70937b9eabbd512e6118f526ba0"
+      },
+      {
+        "bytes": 1997,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/src/aura_core.h",
+        "sha256": "87b54c487dc6ab5fa58593fee1e8b64deccb0d8bf1f2f23503aa3bb690cf6692"
+      },
+      {
+        "bytes": 12518,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/src/aura_init.c",
+        "sha256": "99165e9cf8b84ba2d24fb25fc615e8d4aaa00df8c562c00d0f903561a147e8cd"
+      },
+      {
+        "bytes": 18268,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/tests/test_candidate.c",
+        "sha256": "2528691ba3a3a93ebf2f9f68747908944b2b067d015dd5751c68c47709289ec9"
+      },
+      {
+        "bytes": 3690,
+        "path": "engineering/native-diagnostic/candidate-v0.5.1/tests/test_qemu_initramfs_builder.py",
+        "sha256": "56fc6ef7c22e0988fd1ef070fa9faf0f0c1b3250c454f48baefd26f5e8fcf36c"
+      },
+      {
+        "bytes": 321,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/config/thermal.conf.cph2411-blocked",
+        "sha256": "bbc05582025ae767a2a1a999fb9afc0be166acb03f63633675df15e9227a0943"
+      },
+      {
+        "bytes": 258,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/config/thermal.conf.qemu-only",
+        "sha256": "7bcf72e305517e6995c2759a6b265cdecbf6f0ec2953565adaaf30d14cf5b317"
+      },
+      {
+        "bytes": 1023,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/PROPOSAL_NOTES.md",
+        "sha256": "b762dfaff7e837a8847c1ec8cf590958dbb86f3d0c5887cbc5ead6b71a47deb6"
+      },
+      {
+        "bytes": 4000,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/README.md",
+        "sha256": "890b320de0895de18571dc8122787beb17573a8e1cbc843b5552d3139f0513b4"
+      },
+      {
+        "bytes": 3973,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/scripts/build_and_test.sh",
+        "sha256": "3d3fa54c2e2bf739596a1292e06ded011cd5207af6eed22ffe3ba67fbd85d75f"
+      },
+      {
+        "bytes": 3781,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/scripts/build_qemu_initramfs.py",
+        "sha256": "35046594bac84f3a0f7be43aac59122303ea83106fef0c130bb28bf2af9fc50d"
+      },
+      {
+        "bytes": 657,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/scripts/cloudshell_acceptance.sh",
+        "sha256": "be61d59af21113fb40e4da62dd2adc0a69dc0de11aa4fe482e1b22f382ce5be1"
+      },
+      {
+        "bytes": 4263,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/scripts/fetch_debian_virt_kernel.sh",
+        "sha256": "a1ad96fcff690289e56fe7f0fd774a66e69d60ceca990fa5e9a42b3fa01b28a5"
+      },
+      {
+        "bytes": 4644,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/scripts/host_syntax_check.py",
+        "sha256": "3afae072597b41c55d686bc44d9973cbaedea6f33b648238afc6ba14067b90b4"
+      },
+      {
+        "bytes": 463,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/scripts/install_build_dependencies.sh",
+        "sha256": "0f7051ba3f1acfdde252c41496abfc75808ae94d355f271216063511b577925f"
+      },
+      {
+        "bytes": 654,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/scripts/non_pid1_guard_test.sh",
+        "sha256": "1d1b8c47871ea090d051c1c75974704591bdda3ff778b6bf407e76077cf705a5"
+      },
+      {
+        "bytes": 3765,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/scripts/qemu_system_pid1_acceptance.sh",
+        "sha256": "f0bc4ac58ef86d3893ead01c061a9112193e6b7a67b9e03dc09dbfbd265f28e7"
+      },
+      {
+        "bytes": 4740,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/scripts/source_contract_audit.py",
+        "sha256": "6ed17d7632ffe564baf8ce54c34d1271fd0e2ad712390ff34d815ed0b5de6825"
+      },
+      {
+        "bytes": 1687,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/SHA256SUMS",
+        "sha256": "c0decd5ac882b3ba27741df19e392a9c1842ff43a49eb90f42bc62e22215b665"
+      },
+      {
+        "bytes": 28246,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/src/aura_core.c",
+        "sha256": "b5fc2af434d9fd4ab79b63d71f62d8511b478a7541c7ee4624f2ef1c7f426d57"
+      },
+      {
+        "bytes": 2112,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/src/aura_core.h",
+        "sha256": "7553a648743c64a5036a3065bc1d1a094be08b5364c73d9da604b6f78c17050f"
+      },
+      {
+        "bytes": 19408,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/src/aura_init.c",
+        "sha256": "41ee4e6b51d50246036081272e2a7efd487791e5512584406315616656610ab6"
+      },
+      {
+        "bytes": 21214,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/tests/test_candidate.c",
+        "sha256": "836289efa6da628fd15a6163b6a38bc9003e6cb0a872f2c1198ddf3f54b47c87"
+      },
+      {
+        "bytes": 3790,
+        "path": "engineering/native-diagnostic/candidate-v0.5.2-proposal/tests/test_qemu_initramfs_builder.py",
+        "sha256": "afde60b343198cf61b5df902517936a5079c08ba478825a86a88527a5ddb020e"
+      },
+      {
+        "bytes": 3250,
+        "path": "engineering/native-diagnostic/CPH2411_NATIVE_BOOT_BLOCKERS.md",
+        "sha256": "364b0eab41eeb28a1f94fe2f71187bb27bd51f03b4033e942507e9a782d341c7"
+      },
+      {
+        "bytes": 4551,
+        "path": "engineering/native-diagnostic/IMPLEMENTATION_RECONCILIATION.md",
+        "sha256": "424596f2b7afb4b5f102e528b517931407b9c60a473275b4b0aad70319f94025"
+      },
+      {
+        "bytes": 598,
+        "path": "engineering/native-diagnostic/provenance-v0.5.1.txt",
+        "sha256": "b42c05ded9b4741849128cac620e99383b60b8fe54fddae37c38f488c913af1d"
+      },
+      {
+        "bytes": 2301,
+        "path": "README.md",
+        "sha256": "8b6d9339b433bee5936b623454df16fbfb27d168860eb481f209bc32de0d4113"
+      },
+      {
+        "bytes": 4914,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/aura_acceptance.sh",
+        "sha256": "b59dd746f8be24dc5ff370756f9ddd132e6c87b2b219a48384267cb29772cf90"
+      },
+      {
+        "bytes": 2298,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/aura_mount_helper.py",
+        "sha256": "e07af12855eb1bec9419698c5fce5ffc7eb8f3383dd0129da5bbe28a3a92ae29"
+      },
+      {
+        "bytes": 3120,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/aura_namespace_runner.sh",
+        "sha256": "b5c9cd312034303232e7624dadc79941dbe461596cc4a26859c46b132506ca4a"
+      },
+      {
+        "bytes": 5553,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/aura_rooted_debian_device.sh",
+        "sha256": "f4a53b00cc1447220c15966f93ad7591a193e5330b8587cab586451d63aecd49"
+      },
+      {
+        "bytes": 263,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/check_compressors.sh",
+        "sha256": "f14b280ac6197930f1bc5a13f7583a9c5b26aedbb3eff0cfc3ee386e3c6359f4"
+      },
+      {
+        "bytes": 210,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/find_offline_packages.sh",
+        "sha256": "2ce8a7a1d7195f8891216ec64b83b0eb247b745d2762ec90d2b0d786e94fe47f"
+      },
+      {
+        "bytes": 265,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/inspect_apex_mounts.sh",
+        "sha256": "625b53fc42cc66968f2a8ecac3b9c1e5af5e6165a1691dba1032fade5cffbef9"
+      },
+      {
+        "bytes": 4281,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/phase21_chroot_acceptance.sh",
+        "sha256": "1857f776fde3103ee5cf085b814bb97852d15e4be30767050d32783b78bcf837"
+      },
+      {
+        "bytes": 8175,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/phase21_rooted_debian_device.sh",
+        "sha256": "df307154edcf8bd756d5d1a092296b90c082cbd57fea8af70ebdbafb8d3abe9a"
+      },
+      {
+        "bytes": 446,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/probe_termux_runtime.sh",
+        "sha256": "bf4359645eb70fd63376333baa53e2fb5bbcb5ef33fb0f7ed59183067b3d6e16"
+      },
+      {
+        "bytes": 303,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/test_mount_namespace.sh",
+        "sha256": "74c466a09b774b1bf55285e7a2e024acaa6907e4030d33bc65991936af5dcbac"
+      },
+      {
+        "bytes": 688,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/test_mount_namespace_private.sh",
+        "sha256": "892356d01bc4d206170bee9c7910837410e1110e5dbbe6f7be3053034a2e2aa7"
+      },
+      {
+        "bytes": 991,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/test_mount_ro.sh",
+        "sha256": "3a8b55a8ea65d895f580552402579b68076b6bfb4503684c31b1149df7052e16"
+      },
+      {
+        "bytes": 153,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/verify_archive_device.sh",
+        "sha256": "9b4fb86355e33489319a650bf1d950884337489df185290ca620604e3eec6d8a"
+      },
+      {
+        "bytes": 226,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/device/verify_archive_stream.sh",
+        "sha256": "866bdec24c05de8507ebecbca64252f9deb83f299b94a264434a30ee403c8358"
+      },
+      {
+        "bytes": 5165,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/ROOTED_DEBIAN_CHROOT_VALIDATION_ACCEPTANCE.md",
+        "sha256": "4efc690d6ca0c09c465f78cbdf96003e779fbd75ce1c4af9321fcefc4e09563a"
+      },
+      {
+        "bytes": 430,
+        "path": "research files2/20_Rooted_Debian_and_Hardware_Evidence/scripts/inspect_phase19_artifact.py",
+        "sha256": "fdc3ee0b375f0544af06fb5920c34c5c7191029b103b8a26eb89acf8b9d682c4"
+      },
+      {
+        "bytes": 6655,
+        "path": "research files2/21_GCP_Build_Execution/00_Control/GCP_PREFLIGHT_AND_JOB_GATE.md",
+        "sha256": "68f2b97d6d44af6d215a6c56eeef2ec68e1c9f45c76f6eb018581f3d2d7f257e"
+      },
+      {
+        "bytes": 2382,
+        "path": "research files2/21_GCP_Build_Execution/logs/gcp-preflight-redacted.txt",
+        "sha256": "d38bf809e281fc11ccdd087c9950b06c215c229504516b2464310b1a17cbf3ed"
+      },
+      {
+        "bytes": 4705,
+        "path": "research files2/21_GCP_Build_Execution/manifests/gcp-preflight-evidence.json",
+        "sha256": "750ab8d40271d3d7f6aed393ae250445d03724cbc367d9f76d84931c5eb12d93"
+      },
+      {
+        "bytes": 8080,
+        "path": "research files2/22_Native_Boot_Experiment_Preparation/00_Control/AURA_ENGINEERING_CONSOLIDATION_AND_EXECUTION_20261212.md",
+        "sha256": "1e85e086a528300a0189b6bfbd1aa87340fb6f853348d44a199da2f09307f4f1"
+      },
+      {
+        "bytes": 9742,
+        "path": "research files2/22_Native_Boot_Experiment_Preparation/00_Control/AURA_RESTORATION_AND_NATIVE_DIAGNOSTIC_CANDIDATE_v05.md",
+        "sha256": "79a35deeb3a027d892870fbb96597133298008798107a9dac51951e452c11995"
+      },
+      {
+        "bytes": 6005,
+        "path": "research files2/22_Native_Boot_Experiment_Preparation/00_Control/AURA_V05_1_COMPILATION_REPAIR_AND_QEMU_HARNESS.md",
+        "sha256": "bb8a7c9b697faee36d9370f418d76b75fae60d0dce1b90f3b1a6ec08ece8eaf3"
+      },
+      {
+        "bytes": 8969,
+        "path": "research files2/22_Native_Boot_Experiment_Preparation/scripts/audit_boot_ramdisk_precedence.py",
+        "sha256": "8f423f4606490e1ff4f2591624d7765307d3eedafb0a1e8c763d5fd773603e72"
+      },
+      {
+        "bytes": 23679,
+        "path": "research files2/22_Native_Boot_Experiment_Preparation/scripts/aura_boot_restore.py",
+        "sha256": "dabf4f457464827447f0cdf5b649407b3d82a719e5b66a12051eba0076bd5ad2"
+      },
+      {
+        "bytes": 4952,
+        "path": "research files2/22_Native_Boot_Experiment_Preparation/scripts/package_candidate_v051.py",
+        "sha256": "338fe202bc17512f1b43609f381b6b6685eee3f0582366cf97b8b4a121d9fc35"
+      },
+      {
+        "bytes": 11765,
+        "path": "research files2/22_Native_Boot_Experiment_Preparation/tests/test_aura_boot_restore.py",
+        "sha256": "2f8a4d8cec0825c16e3ca54735db670b81bb09f125c6b34b18ad0993de678dff"
+      },
+      {
+        "bytes": 2983,
+        "path": "research files2/22_Native_Boot_Experiment_Preparation/tests/test_boot_ramdisk_audit.py",
+        "sha256": "c754eb97eb10e4d5b73eeb37167417e86233b2f8a0b5c2a12e1e47d1f9d8003b"
+      },
+      {
+        "bytes": 6543,
+        "path": "research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/compare.py",
+        "sha256": "3f0cf55ed699af837b2b359d7e0770d1cdcff1571bba76e3a34afd2d1fbfe349"
+      },
+      {
+        "bytes": 2747,
+        "path": "research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/START-HERE.txt",
+        "sha256": "d14ba12b1b486de58dfd4ab1e1b64d4a8a5f1d0110b96a203cd50c03b127b9cd"
+      },
+      {
+        "bytes": 1983,
+        "path": "research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/test_compare.py",
+        "sha256": "a15e5b3fd35eaf7b8b64388707026ac9e5cd10e8d57a66555a53f51ca87b0488"
+      },
+      {
+        "bytes": 2129,
+        "path": "research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/TEST_RESULTS_20261212.md",
+        "sha256": "0ea8d4206a008e303e59996abe213520fc77e2e30b60630b9047a7bea39a7e85"
+      },
+      {
+        "bytes": 8464,
+        "path": "scripts/generate_repository_manifest.py",
+        "sha256": "bc29c83192c4edcaac88f96d69953a1e51e4e63902b8a72824b9fc83ab321db7"
+      },
+      {
+        "bytes": 1918,
+        "path": "scripts/scan_publication_allowlist.py",
+        "sha256": "5db3129b23ea6fc8b3b2dfa146e162940b0409ed6e222278b1745674a80dd9ff"
+      }
+    ],
+    "excluded": [
+      "proprietary firmware and OTA payloads",
+      "stock/patched boot images and raw partition/device dumps",
+      "model weights and generated inference outputs",
+      "unredacted phone captures, serials and personal identifiers",
+      "credentials, signing material, local backups and generated build/log files",
+      "kernel/device-tree files without confirmed exact-revision provenance or redistribution review"
+    ],
+    "manifest_self_excluded_from_its_own_hash_list": true,
+    "mode": "explicit source/document allowlist; no workspace-wide staging",
+    "text_hash_normalization": "CRLF to LF, matching .gitattributes repository checkout policy"
+  },
+  "schema": 1,
+  "source_provenance": {
+    "independent_archive_present": false,
+    "independent_v051_expected_sha256": "7aa8376cefd44b7a0ce29403d56d8e804466277017bf67476bfe6eaceb130e82",
+    "laptop_v051_zip_sha256": "14ab27594ba9c0bfbf53d6a9a251aabd7050d1f322084f5541385d30a738ce5b"
+  },
+  "workspace_inventory": {
+    "bytes": 42866155111,
+    "file_count": 1751,
+    "top_level": {
+      ".gitattributes": {
+        "bytes": 19,
+        "files": 1
+      },
+      ".gitignore": {
+        "bytes": 6159,
+        "files": 1
+      },
+      "AGENTS.md": {
+        "bytes": 1698,
+        "files": 1
+      },
+      "AURA-Qwen-comparison.zip": {
+        "bytes": 4869,
+        "files": 1
+      },
+      "AURA_BUILD_INSTRUCTIONS.md": {
+        "bytes": 2294,
+        "files": 1
+      },
+      "AURA_CURRENT_STATE.md": {
+        "bytes": 5577,
+        "files": 1
+      },
+      "AURA_DECISION_REGISTER.md": {
+        "bytes": 1961,
+        "files": 1
+      },
+      "AURA_ENGINEERING_ROADMAP.md": {
+        "bytes": 3656,
+        "files": 1
+      },
+      "AURA_GCP_HANDOFF.md": {
+        "bytes": 2371,
+        "files": 1
+      },
+      "AURA_PENDING_TASKS.md": {
+        "bytes": 3036,
+        "files": 1
+      },
+      "AURA_REPOSITORY_MANIFEST.json": {
+        "bytes": 25926,
+        "files": 1
+      },
+      "Firmware": {
+        "bytes": 7025154408,
+        "files": 6
+      },
+      "Firmware2": {
+        "bytes": 7087657058,
+        "files": 6
+      },
+      "Gemini_AURA_Report.md": {
+        "bytes": 24036,
+        "files": 1
+      },
+      "README.md": {
+        "bytes": 2301,
+        "files": 1
+      },
+      "Recovery": {
+        "bytes": 17319979877,
+        "files": 57
+      },
+      "_aura_current_screen.png": {
+        "bytes": 265929,
+        "files": 1
+      },
+      "_aura_termux_before_use.png": {
+        "bytes": 213771,
+        "files": 1
+      },
+      "_termux-screen-temp.png": {
+        "bytes": 256632,
+        "files": 1
+      },
+      "agents": {
+        "bytes": 12058,
+        "files": 8
+      },
+      "analyse_aura.py": {
+        "bytes": 3135,
+        "files": 1
+      },
+      "aura-current-screen.png": {
+        "bytes": 2808929,
+        "files": 1
+      },
+      "aura-proot-path-check.png": {
+        "bytes": 261384,
+        "files": 1
+      },
+      "aura-provision-progress.png": {
+        "bytes": 290427,
+        "files": 1
+      },
+      "aura-termux-check.png": {
+        "bytes": 244075,
+        "files": 1
+      },
+      "cloud": {
+        "bytes": 10036,
+        "files": 9
+      },
+      "engineering": {
+        "bytes": 208958,
+        "files": 39
+      },
+      "hardware": {
+        "bytes": 3498,
+        "files": 1
+      },
+      "out": {
+        "bytes": 69175769,
+        "files": 6
+      },
+      "research files": {
+        "bytes": 906699848,
+        "files": 1186
+      },
+      "research files2": {
+        "bytes": 5626139223,
+        "files": 361
+      },
+      "research files2.zip": {
+        "bytes": 4791465995,
+        "files": 1
+      },
+      "scripts": {
+        "bytes": 96737,
+        "files": 24
+      },
+      "tools": {
+        "bytes": 26046525,
+        "files": 14
+      },
+      "usb_driver": {
+        "bytes": 9076936,
+        "files": 12
+      }
+    }
+  }
+}
