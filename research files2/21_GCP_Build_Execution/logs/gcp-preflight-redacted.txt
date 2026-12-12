@@ -1,24 +1,29 @@
-AURA GCP read-only post-authentication preflight
-Checked: 2026-12-12 03:56 IST (Asia/Kolkata)
+AURA GCP Phase 21 preflight and execution summary (account/project identifiers omitted)
+Checked: 2026-12-12 Asia/Kolkata
 
-Authentication: SUCCESS. Interactive gcloud login completed and the CLI exited 0. Identity and project identifiers withheld.
-Project lifecycle: PERMISSION_DENIED
-Project billing association: PERMISSION_DENIED
-Billing account enumeration: one open account visible; identifier withheld
-Billing budgets: UNKNOWN / permission denied
-Enabled API state: PERMISSION_DENIED (missing serviceusage.services.list)
-Regional quota query: PERMISSION_DENIED (missing compute.regions.get)
-Instance inventory: PERMISSION_DENIED (missing compute.instances.list)
-Disk inventory: PERMISSION_DENIED (missing compute.disks.list)
-Address inventory: PERMISSION_DENIED (missing compute.addresses.list)
-Snapshot inventory: PERMISSION_DENIED
-Current cumulative spend: UNKNOWN
-Trial credit balance: UNKNOWN
+PRE-FLIGHT
+- Correct Console-linked active project resolved for this command session; billing enabled.
+- Compute Engine API enabled; IAP API initially disabled.
+- Before run: 0 VM instances, 0 Compute disks, 0 reserved addresses; 1 VPC network.
+- Mumbai: N2 CPU quota 32/32 free before provisioning; disk quota 2048 GiB free.
+- n2-standard-2 available: 2 vCPU, 8 GiB. Debian 12 image family READY.
+- Billing console displayed no usage for its visible periods and the trial balance unchanged. Billing reporting can lag; the job charge was not reflected at the latest check. A conservative estimate was within the owner's authorized cap.
 
-Resources created or modified: NONE
-Cloud spend incurred by this work: NONE
-Provisioning decision: BLOCKED; cannot verify billing, existing resources, or the INR 5,000 cumulative ceiling.
+JOB
+- Input Phase 19 archive SHA-256: 27eb7070f3e4e029b534be5b3bdf41eea2f97d1b720910da3d7c59b16f7af55b.
+- ARM64 Debian 13 rootfs derived with Python 3.13.5 and sqlite3 3.46.1.
+- QEMU user-mode + PRoot: dpkg arm64, Python/SQLite round trip, CLI round trip, empty dpkg audit, and xz archive integrity all PASS.
+- Output: 54,315,200 bytes; SHA-256 a7c3c1c73a4067e5b406d22e0456ab0826e20828e370087bd76a68bbd1a0258e.
+- Original input hash remained unchanged. This was userspace emulation, not whole-system boot or phone testing.
 
-Selected job remains isolated Debian 13 ARM64 rootfs augmentation (python3 + sqlite3 CLI) and focused QEMU user-mode acceptance. Verified source archive SHA-256: 27eb7070f3e4e029b534be5b3bdf41eea2f97d1b720910da3d7c59b16f7af55b.
+TEMPORARY ACCESS AND CLEANUP
+- VM: n2-standard-2, Debian 12 family, 20-GiB pd-balanced auto-delete disk, one-hour automatic DELETE, no service account/scopes.
+- IAP-only SSH; public TCP/22 denied for the temporary tag. IAP API was enabled for the run and then returned to disabled.
+- VM, auto-delete disk, ephemeral IPv4, two temporary firewall rules, and generated local SSH key were removed.
+- Post-cleanup: 0 VMs, 0 disks, 0 reserved addresses, 0 temporary firewall rules; no task-created bucket or snapshot.
+- No phone changes, service-account keys, or unrelated cloud resource changes.
 
-Interpretation: failed/empty inventories are not proof that no resources exist. Request intended identity/project confirmation and the minimum read-only project, Compute, Service Usage, billing, budget, and cost visibility; rerun preflight before any provisioning.
+CORRECTIONS
+- The earlier blocked state was caused by a mismatch between the CLI default project and the Console-linked project. The correct project had sufficient access for this job.
+- The first instance-create command was rejected because `--no-scopes` is required with `--no-service-account`; the corrected command succeeded.
+- No acceptance tests failed. The exact image-family revision was not pinned; archive hashes and package/tool versions are retained in the evidence manifest and execution logs.
