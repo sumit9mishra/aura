@@ -1,8 +1,8 @@
 {
-  "base_commit": "fd02ce0271f3d67bcdc33a13fb768e2c92ac4378",
-  "generated_utc": "2026-12-12T07:45:25+00:00",
+  "base_commit": "30fd31585f614a21b9939dbbc9ff53c320a2e423",
+  "generated_utc": "2026-12-12T07:53:47+00:00",
   "publication_scope": {
-    "curated_file_count": 99,
+    "curated_file_count": 100,
     "curated_files": [
       {
         "bytes": 19,
@@ -10,9 +10,9 @@
         "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
       },
       {
-        "bytes": 6035,
+        "bytes": 6159,
         "path": ".gitignore",
-        "sha256": "7eeb4a7f791189c7cdfbf5df24ebdeaf1addeb8c89a6dd95fff0877c2dd63838"
+        "sha256": "7399bbc8d39da464cf914b4cfccaf698e45b62558ef6b542d57afa3f900ee5f1"
       },
       {
         "bytes": 44,
@@ -65,9 +65,9 @@
         "sha256": "9770ee78cd29d133f04168e1279dcbcebb48c241a687eacaed4f07d9a88b481d"
       },
       {
-        "bytes": 5514,
+        "bytes": 5577,
         "path": "AURA_CURRENT_STATE.md",
-        "sha256": "e37c04e12feea666c8a10975b7002229ea28ac88bc91db6a90563eea193a25bd"
+        "sha256": "e5f5c26a7655610cbd797c6509b873c40e337953ed3207714bdba9686aaf45cf"
       },
       {
         "bytes": 1961,
@@ -80,14 +80,14 @@
         "sha256": "4a66936c6e187d7556d0b88b2cf10da9d48a94afe20e3fbe6d646c3989d1968d"
       },
       {
-        "bytes": 2227,
+        "bytes": 2371,
         "path": "AURA_GCP_HANDOFF.md",
-        "sha256": "15fc82e1f9c531be5aacfd987b229ca8a64023a671dba0155401780167fd0174"
+        "sha256": "c2baed56839ddb0e9640fb517be4fbf8b196f8e6674ecd7bc264635d682b2ada"
       },
       {
-        "bytes": 3050,
+        "bytes": 3036,
         "path": "AURA_PENDING_TASKS.md",
-        "sha256": "85c7d98c08ec56d24b6c7f9600650101cbd7a6ec19c12ab95c34f65f3da86def"
+        "sha256": "bfc12d00a70bb5d2acc985c9945f8dff3b4ef3e6094d79fdd67c19f9ed32aea3"
       },
       {
         "bytes": 364,
@@ -435,6 +435,11 @@
         "sha256": "750ab8d40271d3d7f6aed393ae250445d03724cbc367d9f76d84931c5eb12d93"
       },
       {
+        "bytes": 8080,
+        "path": "research files2/22_Native_Boot_Experiment_Preparation/00_Control/AURA_ENGINEERING_CONSOLIDATION_AND_EXECUTION_20261212.md",
+        "sha256": "1e85e086a528300a0189b6bfbd1aa87340fb6f853348d44a199da2f09307f4f1"
+      },
+      {
         "bytes": 9742,
         "path": "research files2/22_Native_Boot_Experiment_Preparation/00_Control/AURA_RESTORATION_AND_NATIVE_DIAGNOSTIC_CANDIDATE_v05.md",
         "sha256": "79a35deeb3a027d892870fbb96597133298008798107a9dac51951e452c11995"
@@ -490,9 +495,9 @@
         "sha256": "0ea8d4206a008e303e59996abe213520fc77e2e30b60630b9047a7bea39a7e85"
       },
       {
-        "bytes": 8334,
+        "bytes": 8464,
         "path": "scripts/generate_repository_manifest.py",
-        "sha256": "81f9a803f5e482070334dd9fe6f3e3df377fad04a9ee39cd6574142e27a8bb9a"
+        "sha256": "bc29c83192c4edcaac88f96d69953a1e51e4e63902b8a72824b9fc83ab321db7"
       },
       {
         "bytes": 1918,
@@ -519,7 +524,7 @@
     "laptop_v051_zip_sha256": "14ab27594ba9c0bfbf53d6a9a251aabd7050d1f322084f5541385d30a738ce5b"
   },
   "workspace_inventory": {
-    "bytes": 42866153239,
+    "bytes": 42866155111,
     "file_count": 1751,
     "top_level": {
       ".gitattributes": {
@@ -527,7 +532,7 @@
         "files": 1
       },
       ".gitignore": {
-        "bytes": 6035,
+        "bytes": 6159,
         "files": 1
       },
       "AGENTS.md": {
@@ -543,7 +548,7 @@
         "files": 1
       },
       "AURA_CURRENT_STATE.md": {
-        "bytes": 5514,
+        "bytes": 5577,
         "files": 1
       },
       "AURA_DECISION_REGISTER.md": {
@@ -555,15 +560,15 @@
         "files": 1
       },
       "AURA_GCP_HANDOFF.md": {
-        "bytes": 2227,
+        "bytes": 2371,
         "files": 1
       },
       "AURA_PENDING_TASKS.md": {
-        "bytes": 3050,
+        "bytes": 3036,
         "files": 1
       },
       "AURA_REPOSITORY_MANIFEST.json": {
-        "bytes": 25654,
+        "bytes": 25926,
         "files": 1
       },
       "Firmware": {
@@ -643,7 +648,7 @@
         "files": 1186
       },
       "research files2": {
-        "bytes": 5626138070,
+        "bytes": 5626139223,
         "files": 361
       },
       "research files2.zip": {
@@ -651,7 +656,7 @@
         "files": 1
       },
       "scripts": {
-        "bytes": 96607,
+        "bytes": 96737,
         "files": 24
       },
       "tools": {

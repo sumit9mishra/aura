@@ -42,6 +42,7 @@ ALLOWED_RESEARCH_FILES = [
     "research files2/20_Rooted_Debian_and_Hardware_Evidence/scripts/inspect_phase19_artifact.py",
     "research files2/22_Native_Boot_Experiment_Preparation/00_Control/AURA_V05_1_COMPILATION_REPAIR_AND_QEMU_HARNESS.md",
     "research files2/22_Native_Boot_Experiment_Preparation/00_Control/AURA_RESTORATION_AND_NATIVE_DIAGNOSTIC_CANDIDATE_v05.md",
+    "research files2/22_Native_Boot_Experiment_Preparation/00_Control/AURA_ENGINEERING_CONSOLIDATION_AND_EXECUTION_20261212.md",
     "research files2/22_Native_Boot_Experiment_Preparation/scripts/audit_boot_ramdisk_precedence.py",
     "research files2/22_Native_Boot_Experiment_Preparation/scripts/aura_boot_restore.py",
     "research files2/22_Native_Boot_Experiment_Preparation/scripts/package_candidate_v051.py",
@@ -156,7 +157,7 @@ def main() -> int:
             "independent_archive_present": False,
         },
     }
-    OUTPUT.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    OUTPUT.write_bytes((json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8"))
     print(f"MANIFEST_WRITTEN={OUTPUT}")
     print(f"WORKSPACE_FILES={manifest['workspace_inventory']['file_count']}")
     print(f"CURATED_FILES={len(files)}")

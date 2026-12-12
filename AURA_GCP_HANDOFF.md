@@ -4,9 +4,11 @@
 
 The owner is independently running the v0.5.1 source ZIP in the existing Cloud Shell. This agent did not use its browser, shell, credentials, or resources. Wait for the owner to export the complete log and summary; do not start a competing command in that terminal.
 
+The public engineering branch was pushed and clean-cloned for verification. The source payload commit is `30fd31585f614a21b9939dbbc9ff53c320a2e423`; the final branch head may later include continuity-only updates.
+
 ## Reproducible fresh-session command
 
-After the engineering branch is pushed and remotely verified, in a new Cloud Shell session:
+In a new Cloud Shell session, clone the verified engineering branch:
 
 ```bash
 git clone --single-branch --branch aura/engineering-consolidation-20261212 https://github.com/sumit9mishra/aura.git aura
@@ -14,7 +16,7 @@ cd aura
 bash cloud/bootstrap/cloudshell.sh
 ```
 
-The local branch exists but is not yet committed or pushed. Do not clone it until its remote commit is verified. If it is unavailable, do not run a stale main-branch script; verify the current published commit first.
+Do not use the active owner terminal. Verify the latest branch SHA before running the build, and import the owner's current v0.5.1 result first to avoid repeating work.
 
 ## Cost and resource status
 
