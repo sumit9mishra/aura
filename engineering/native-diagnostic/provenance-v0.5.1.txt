@@ -1,0 +1,6 @@
+Laptop source archive: research files2/22_Native_Boot_Experiment_Preparation/artifacts/candidate-v0.5.1-source-20261212.zip
+Archive SHA-256: 14ab27594ba9c0bfbf53d6a9a251aabd7050d1f322084f5541385d30a738ce5b
+Independent source archive expected SHA-256: 7aa8376cefd44b7a0ce29403d56d8e804466277017bf67476bfe6eaceb130e82
+Independent archive state: not present in inventoried C:\AURA workspace on 2026-12-12; external test claims remain unverified.
+Source-only mirror: engineering/native-diagnostic/candidate-v0.5.1/
+Proposed isolated derivative: engineering/native-diagnostic/candidate-v0.5.2-proposal/

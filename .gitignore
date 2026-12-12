@@ -1,25 +1,121 @@
-# This repository is for a small, curated documentation set only.
-# Keep all firmware, recovery images, phone captures, logs, and build artifacts local.
-# Files must be explicitly allowed below before they can be staged by `git add .`.
-
+# Default deny: C:\AURA also contains proprietary firmware, recovery images,
+# phone captures, raw logs, model weights, and generated artifacts.
 /*
-!/README.md
 !/.gitignore
-!/research files2/
+!/.gitattributes
+!/README.md
+!/AGENTS.md
+!/AURA_CURRENT_STATE.md
+!/AURA_ENGINEERING_ROADMAP.md
+!/AURA_BUILD_INSTRUCTIONS.md
+!/AURA_GCP_HANDOFF.md
+!/AURA_PENDING_TASKS.md
+!/AURA_DECISION_REGISTER.md
+!/AURA_REPOSITORY_MANIFEST.json
+!/agents/
+!/agents/**
+!/cloud/
+!/cloud/**
+!/engineering/
+!/engineering/**
+!/scripts/
+/scripts/*
+!/scripts/generate_repository_manifest.py
+!/scripts/scan_publication_allowlist.py
 
+# Historical public GCP preflight allowlist; keep raw/private research ignored.
+!/research files2/
 /research files2/*
 !/research files2/21_GCP_Build_Execution/
-
 /research files2/21_GCP_Build_Execution/*
 !/research files2/21_GCP_Build_Execution/00_Control/
 !/research files2/21_GCP_Build_Execution/logs/
 !/research files2/21_GCP_Build_Execution/manifests/
-
 /research files2/21_GCP_Build_Execution/00_Control/*
 !/research files2/21_GCP_Build_Execution/00_Control/GCP_PREFLIGHT_AND_JOB_GATE.md
-
 /research files2/21_GCP_Build_Execution/logs/*
 !/research files2/21_GCP_Build_Execution/logs/gcp-preflight-redacted.txt
-
 /research files2/21_GCP_Build_Execution/manifests/*
 !/research files2/21_GCP_Build_Execution/manifests/gcp-preflight-evidence.json
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/ROOTED_DEBIAN_CHROOT_VALIDATION_ACCEPTANCE.md
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/aura_acceptance.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/aura_mount_helper.py
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/aura_namespace_runner.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/aura_rooted_debian_device.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/check_compressors.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/find_offline_packages.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/inspect_apex_mounts.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/phase21_chroot_acceptance.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/phase21_rooted_debian_device.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/probe_termux_runtime.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/test_mount_namespace.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/test_mount_namespace_private.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/test_mount_ro.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/verify_archive_device.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/device/verify_archive_stream.sh
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/scripts/
+!/research files2/20_Rooted_Debian_and_Hardware_Evidence/scripts/inspect_phase19_artifact.py
+!/research files2/22_Native_Boot_Experiment_Preparation/
+!/research files2/22_Native_Boot_Experiment_Preparation/00_Control/
+!/research files2/22_Native_Boot_Experiment_Preparation/00_Control/AURA_V05_1_COMPILATION_REPAIR_AND_QEMU_HARNESS.md
+!/research files2/22_Native_Boot_Experiment_Preparation/00_Control/AURA_RESTORATION_AND_NATIVE_DIAGNOSTIC_CANDIDATE_v05.md
+!/research files2/22_Native_Boot_Experiment_Preparation/scripts/
+!/research files2/22_Native_Boot_Experiment_Preparation/scripts/audit_boot_ramdisk_precedence.py
+!/research files2/22_Native_Boot_Experiment_Preparation/scripts/aura_boot_restore.py
+!/research files2/22_Native_Boot_Experiment_Preparation/scripts/package_candidate_v051.py
+!/research files2/22_Native_Boot_Experiment_Preparation/tests/
+!/research files2/22_Native_Boot_Experiment_Preparation/tests/test_aura_boot_restore.py
+!/research files2/22_Native_Boot_Experiment_Preparation/tests/test_boot_ramdisk_audit.py
+
+# Only the reviewed portable Qwen benchmark source/test/results are publishable.
+!/research files2/LLM_Readiness/
+!/research files2/LLM_Readiness/benchmarks/
+!/research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/
+/research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/*
+!/research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/START-HERE.txt
+!/research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/compare.py
+!/research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/test_compare.py
+!/research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/TEST_RESULTS_20261212.md
+
+# Never publish machine-local outputs or sensitive artifacts from allowlisted trees.
+**/__pycache__/
+**/*.py[cod]
+**/build/
+**/logs/
+**/*.gguf
+**/*.img
+**/*.bin
+**/*.cpio
+**/*.cpio.gz
+**/*.tar
+**/*.tar.*
+**/*.zip
+**/*.pem
+**/*.key
+**/*.jks
+**/*.p12
+**/*.pfx
+**/.env
+**/.env.*
+**/credentials.json
+**/application_default_credentials.json
+**/service-account*.json
+/.aura-local-backups/
+
+# Re-open only reviewed files after the generated-log/build exclusions above.
+!/research files2/21_GCP_Build_Execution/
+!/research files2/21_GCP_Build_Execution/00_Control/
+!/research files2/21_GCP_Build_Execution/00_Control/GCP_PREFLIGHT_AND_JOB_GATE.md
+!/research files2/21_GCP_Build_Execution/logs/
+!/research files2/21_GCP_Build_Execution/logs/gcp-preflight-redacted.txt
+!/research files2/21_GCP_Build_Execution/manifests/
+!/research files2/21_GCP_Build_Execution/manifests/gcp-preflight-evidence.json
+!/research files2/LLM_Readiness/
+!/research files2/LLM_Readiness/benchmarks/
+!/research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/
+!/research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/START-HERE.txt
+!/research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/compare.py
+!/research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/test_compare.py
+!/research files2/LLM_Readiness/benchmarks/AURA_Qwen_comparison_20261212/TEST_RESULTS_20261212.md

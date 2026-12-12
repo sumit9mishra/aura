@@ -1,0 +1,2 @@
+# Optional only; the deterministic assistant has no third-party dependencies.
+google-adk>=1.0,<2.0

@@ -1,0 +1,18 @@
+Local Codex assignment for AURA • 12 Dec 2026
+
+Execute this separate Android-hosted model comparison on my dedicated CPH2411 only. Leave native boot work, Magisk, Android settings, existing model files and TouchChat unchanged. No cloud services, root, flashing, reboots, or output execution. If another device operation or inference is active do not compete with it. Confirm normal Android, authorized device identity, and network/storage availability first.
+
+Read compare.py. Locate the previous 484220320-byte Qwen 0.6B GGUF and check its hash against the existing project record. Use native Termux Python and the same trusted native llama-cli for both models, outside PRoot/chroot. If only a Debian CLI exists, build or install a separate trusted Termux llama.cpp CLI if practical. Keep normal Android thermal management. Use existing authorized app access only. If a Termux action requires me, stage the files and provide one precise command. Do not bypass app isolation.
+
+Reuse an exact existing Qwen3-4B-Q4_K_M.gguf or download only from
+https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf
+Use unmetered Wi-Fi or laptop transfer, check at least 5 GiB spare before downloading, write a fresh partial file and verify SHA-256 before renaming. Avoid replacing files.
+7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5
+
+In a new Termux private directory run
+python compare.py "/actual/path/baseline.gguf" "/actual/path/Qwen3-4B-Q4_K_M.gguf" --cli "/actual/path/llama-cli"
+Replace paths with verified local paths. Leave the terminal foregrounded. Stop on thermal or memory warnings, instability, or a failed probe. No automatic retries or weakening checks. The memory margins and stop on any nonzero thermal status are conservative experiment choices, not hardware protection guarantees.
+
+Collect the JSONL and summarize in research files2/LLM_Readiness. Review actual generated final answers manually, ignoring prompts, banners and timing text. Score each exact answer case-insensitively. Mark ambiguous, missing or truncated outputs separately. Report median end-to-end time including model loading, generation speed when available, highest sampled process memory and minimum available memory. Confirm the same CLI settings, no other inference and Android health afterward. These five prompts test instruction-following only. No default change until broader review. If 4B is too heavy suggest a 1.7B trial. Do not restart general research.
+
+Host tests are simulations. The phone uses libandroid.so for thermal status, not battery or raw temperatures. Thermal status 0 does not prove safe operating limits. No raw sensors or battery drain are measured. The CLI can print paths in logs. Keep results local.

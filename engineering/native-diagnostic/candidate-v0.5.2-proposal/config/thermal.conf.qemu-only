@@ -1,0 +1,11 @@
+# QEMU fault-injection fixture only. Never install on the CPH2411.
+schema=1
+board=QEMU-TEST
+firmware=QEMU-ONLY
+board_limits_validated=1
+sample_period_ms=250
+max_runtime_sec=5
+usb_ids_validated=1
+usb_vid=0xfffe
+usb_pid=0x0001
+sensor=aura_test_cpu|80000|95000

@@ -1,0 +1,11 @@
+# Deliberately invalid candidate template: exact-device thresholds, a complete
+# sensor map, and authorized USB IDs have not been validated. PID 1 must power off.
+schema=1
+board=CPH2411
+firmware=OOS14.0.0.640(EX01)
+board_limits_validated=0
+sample_period_ms=1000
+max_runtime_sec=30
+usb_ids_validated=0
+usb_vid=0
+usb_pid=0
